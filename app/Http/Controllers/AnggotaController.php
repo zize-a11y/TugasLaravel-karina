@@ -1,13 +1,31 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Anggota;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class AnggotaController extends Controller
 {
-    // 🔹 TAMPILKAN DATA (ADMIN)
+    public function profil()
+    {
+        $id = request()->cookie('anggota_id');
+
+        // 🔐 proteksi
+        if (! $id) {
+            return redirect('/login');
+        }
+
+        $anggota = Anggota::find($id);
+
+        // tambahan keamanan
+        if (! $anggota) {
+            return redirect('/login');
+        }
+
+        return view('admin.anggota.profil', compact('anggota'));
+    }
+// 🔹 TAMPILKAN DATA (ADMIN)
     public function index()
     {
         $anggota = Anggota::all();
@@ -24,15 +42,23 @@ class AnggotaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama' => 'required',
-            'nim' => 'required',
-            'jurusan' => 'required',
-            'email' => 'required|email'
+            'nama'     => 'required',
+            'nim'      => 'required',
+            'jurusan'  => 'required',
+            'email'    => 'required|email',
+            'password' => 'required|min:5',
         ]);
 
-        Anggota::create($request->all());
+        Anggota::create([
+            'nama'     => $request->nama,
+            'nim'      => $request->nim,
+            'jurusan'  => $request->jurusan,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+            'role'     => 'anggota', // 🔥 WAJIB
+        ]);
 
-        return redirect('/daftar')->with('success', 'Pendaftaran berhasil!');
+        return redirect('/login')->with('success', 'Pendaftaran berhasil, silakan login!');
     }
 
     // 🔹 DETAIL (OPSIONAL)
@@ -55,10 +81,10 @@ class AnggotaController extends Controller
         $anggota = Anggota::findOrFail($id);
 
         $request->validate([
-            'nama' => 'required',
-            'nim' => 'required',
+            'nama'    => 'required',
+            'nim'     => 'required',
             'jurusan' => 'required',
-            'email' => 'required|email'
+            'email'   => 'required|email',
         ]);
 
         $anggota->update($request->all());

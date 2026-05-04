@@ -4,7 +4,6 @@
 <head>
     <title>Sistem Himpunan</title>
 
-    <!-- AdminLTE CSS -->
     <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
 </head>
@@ -13,45 +12,34 @@
 
     <div class="container mt-5">
 
-        <div class="text-center">
-            <h1>Sistem Informasi Himpunan</h1>
-            <p>Aplikasi Pendaftaran & Aspirasi Mahasiswa</p>
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <h1 class="font-weight-bold">Sistem Informasi Himpunan</h1>
+            <p class="text-muted">Aplikasi Pendaftaran & Aspirasi Mahasiswa</p>
         </div>
 
-        <div class="row mt-4">
+        <div class="row justify-content-center">
 
-            <!-- Daftar Anggota -->
+            <!-- LOGIN -->
             <div class="col-md-4">
-                <div class="card text-center">
+                <div class="card text-center shadow">
                     <div class="card-body">
-                        <i class="fas fa-user fa-3x mb-3"></i>
+                        <i class="fas fa-sign-in-alt fa-3x mb-3 text-primary"></i>
+                        <h4>Login</h4>
+                        <p>Masuk sebagai Admin atau Anggota</p>
+                        <a href="/login" class="btn btn-primary btn-block">Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAFTAR -->
+            <div class="col-md-4">
+                <div class="card text-center shadow">
+                    <div class="card-body">
+                        <i class="fas fa-user-plus fa-3x mb-3 text-success"></i>
                         <h4>Daftar Anggota</h4>
-                        <p>Isi data untuk menjadi anggota himpunan</p>
-                        <a href="/daftar" class="btn btn-primary">Masuk</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Aspirasi -->
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <i class="fas fa-comments fa-3x mb-3"></i>
-                        <h4>Kirim Aspirasi</h4>
-                        <p>Sampaikan aspirasi Anda</p>
-                        <a href="/aspirasi" class="btn btn-success">Masuk</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Admin -->
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <i class="fas fa-cogs fa-3x mb-3"></i>
-                        <h4>Admin</h4>
-                        <p>Kelola data anggota & aspirasi</p>
-                        <a href="/admin" class="btn btn-danger">Masuk</a>
+                        <p>Belum punya akun? Daftar di sini</p>
+                        <a href="/daftar" class="btn btn-success btn-block">Daftar</a>
                     </div>
                 </div>
             </div>
@@ -60,7 +48,6 @@
 
     </div>
 
-    <!-- JS -->
     <script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
 

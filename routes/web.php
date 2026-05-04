@@ -3,7 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\AspirasiController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 // ======================
 // HALAMAN AWAL
@@ -39,3 +39,10 @@ Route::resource('/admin/anggota', AnggotaController::class)->except(['create', '
 
 // CRUD aspirasi (admin)
 Route::resource('/admin/aspirasi', AspirasiController::class)->except(['create', 'store']);
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/login', [AuthController::class, 'loginForm']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/logout', [AuthController::class, 'logout']);
+Route::get('/profil', [AnggotaController::class, 'profil']);
